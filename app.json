@@ -40,6 +40,17 @@
       ],
       "expo-dev-client"
     ],
-    "scheme": "ringly"
+    "scheme": "ringly",
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "bcdf7fa6-b621-4ff5-b692-63f04eb3424d"
+      }
+    },
+    "owner": "ringly"
   }
 }
