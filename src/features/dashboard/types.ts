@@ -1,0 +1,27 @@
+export type LetterState = 'idle' | 'correct' | 'wrong' | 'passed';
+
+export type CategoryIcon = 'everyday' | 'food' | 'travel' | 'business' | 'genz';
+export type Tone = 1 | 2 | 3 | 4 | 5;
+
+export type Category = {
+  id: string;
+  name: string;
+  subtitle: string;
+  icon: CategoryIcon;
+  tone: Tone;
+  difficulty: 'Kolay' | 'Orta' | 'Zor';
+  solved: number;
+  total: number;
+  stars: 0 | 1 | 2 | 3;
+};
+
+export type DashboardData = {
+  level: { number: number; name: string; xp: number; xpForNext: number };
+  streakDays: number;
+  dailyGoal: { done: number; target: number };
+  stats: { games: number; words: number; accuracy: number };
+  lastRound: { categoryId: string; categoryName: string; letters: LetterState[]; score: number } | null;
+  categories: Category[];
+};
+
+export type DashboardStatus = 'loading' | 'error' | 'ready';

@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Ringly design tokens — TEK KAYNAK.
+ * Değerler "H S% L%" (hsl() olmadan) yazılır; tailwind.config.js bunları hsl(var(--x)) ile sarar.
+ * Burada bir değeri değiştirirsen src/lib/theme.ts içindeki THEME'i de aynı değerle güncelle.
+ */
+@layer base {
+  :root {
+    --background: 180 20% 97%;
+    --foreground: 186 45% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 186 45% 10%;
+    --primary: 184 62% 22%;
+    --primary-foreground: 180 30% 98%;
+    --secondary: 182 22% 92%;
+    --secondary-foreground: 186 45% 14%;
+    --muted: 180 14% 93%;
+    --muted-foreground: 186 10% 36%;
+    --accent: 48 92% 63%;
+    --accent-foreground: 40 60% 10%;
+    --success: 142 66% 32%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 30 80% 10%;
+    --destructive: 358 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 182 16% 87%;
+    --input: 182 16% 82%;
+    --ring: 184 62% 32%;
+    --hero: 184 62% 22%;
+    --hero-foreground: 180 30% 98%;
+    --tone-1: 184 62% 30%;
+    --tone-2: 358 62% 52%;
+    --tone-3: 160 55% 34%;
+    --tone-4: 268 40% 48%;
+    --tone-5: 34 85% 46%;
+  }
+
+  .dark:root {
+    --background: 186 40% 6%;
+    --foreground: 180 20% 95%;
+    --card: 186 32% 10%;
+    --card-foreground: 180 20% 95%;
+    --primary: 178 55% 52%;
+    --primary-foreground: 186 45% 8%;
+    --secondary: 186 25% 16%;
+    --secondary-foreground: 180 20% 95%;
+    --muted: 186 22% 14%;
+    --muted-foreground: 182 12% 68%;
+    --accent: 48 90% 60%;
+    --accent-foreground: 40 60% 10%;
+    --success: 142 55% 45%;
+    --success-foreground: 186 45% 6%;
+    --warning: 38 90% 55%;
+    --warning-foreground: 30 80% 10%;
+    --destructive: 358 75% 62%;
+    --destructive-foreground: 186 45% 6%;
+    --border: 186 20% 20%;
+    --input: 186 20% 24%;
+    --ring: 178 55% 52%;
+    --hero: 184 48% 17%;
+    --hero-foreground: 180 20% 95%;
+    --tone-1: 178 50% 48%;
+    --tone-2: 358 70% 66%;
+    --tone-3: 152 50% 50%;
+    --tone-4: 268 55% 72%;
+    --tone-5: 38 88% 58%;
+  }
+}
