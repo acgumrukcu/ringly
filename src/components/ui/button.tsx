@@ -53,10 +53,12 @@ export type ButtonProps = Omit<PressableScaleProps, 'children'> &
   VariantProps<typeof buttonVariants> & {
     label: string;
     icon?: LucideIcon;
+    /** Lucide dışı bir ikon (ör. marka logosu). `icon` ile birlikte verilirse bu kazanır. */
+    leading?: React.ReactNode;
     loading?: boolean;
   };
 
-export function Button({ label, icon, loading, variant, size, block, className, disabled, haptic = true, ...props }: ButtonProps) {
+export function Button({ label, icon, leading, loading, variant, size, block, className, disabled, haptic = true, ...props }: ButtonProps) {
   const textClass = buttonTextVariants({ variant, size });
   return (
     <PressableScale
@@ -71,6 +73,8 @@ export function Button({ label, icon, loading, variant, size, block, className, 
           <View className="h-6 w-6 items-center justify-center">
             <ActivityIndicator size="small" />
           </View>
+        ) : leading ? (
+          leading
         ) : icon ? (
           <Icon as={icon} tokenSize="md" className={textClass} />
         ) : null}

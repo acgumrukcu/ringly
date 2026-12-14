@@ -1,3 +1,4 @@
+import { GoogleMark } from '@/components/auth/google-mark';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { AVAILABILITY_TEXT, googleAvailability } from '@/features/auth/google';
@@ -16,10 +17,7 @@ type Props = {
 /**
  * Google ile giriş butonu + durumu. Kullanılamıyorsa (Expo Go, yapılandırma yok) buton kapalıdır
  * ve nedenini tek cümleyle söyler; hata olursa butonun hemen üstünde gösterir.
- *
- * Mağaza öncesi: Google'ın marka kuralları "G" logosunu ister. Logoyu Google'ın resmi
- * marka kitinden (developers.google.com/identity/branding-guidelines) assets/ altına ekle
- * ve `icon` yerine buton içine koy.
+ * Google'ın marka kuralları gereği butonda resmi "G" işareti (GoogleMark) bulunur.
  */
 export function GoogleButton({ label, onBusyChange, onHero }: Props) {
   const availability = React.useMemo(googleAvailability, []);
@@ -43,7 +41,16 @@ export function GoogleButton({ label, onBusyChange, onHero }: Props) {
           {error}
         </Text>
       ) : null}
-      <Button label={label} variant={onHero ? 'accent' : 'primary'} size="lg" block loading={busy} disabled={availability !== 'ready'} onPress={press} />
+      <Button
+        label={label}
+        leading={<GoogleMark />}
+        variant={onHero ? 'accent' : 'primary'}
+        size="lg"
+        block
+        loading={busy}
+        disabled={availability !== 'ready'}
+        onPress={press}
+      />
       {availability !== 'ready' ? (
         <Text variant="caption" className={onHero ? 'px-4 text-center text-hero-foreground/80' : 'px-4 text-center'}>
           {AVAILABILITY_TEXT[availability]}

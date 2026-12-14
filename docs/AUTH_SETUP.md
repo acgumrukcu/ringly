@@ -3,6 +3,21 @@
 Uygulama bu adımlar yapılmadan da çalışır: Google butonu kapalı görünür, herkes misafir olarak oynar.
 Aşağıdakiler bir kez yapılır. Paket adı / bundle id: **`com.keyofsoftware.ringly`** (app.json).
 
+## Ringly için kurulmuş değerler (14 Aralık 2026)
+
+Bunlar gizli değildir (istemci kimlikleri ve parmak izleri uygulamanın içinde zaten görünür).
+Gizli olanlar (Supabase anon key, Web client secret) burada **yoktur**.
+
+| Ne | Değer |
+|---|---|
+| Supabase projesi | `ringly` · `https://wixkqwnqesbbmfbedclz.supabase.co` (migration çalıştırıldı) |
+| Google Cloud projesi | `ringly-517717` (parsdizayn@gmail.com), consent screen: External / Testing |
+| Web client ID | `353301880439-ikcs2f2bbcdllfdj1vtb9tdkqh5vusg5.apps.googleusercontent.com` |
+| Android client (Play imzası) | `353301880439-rr4isiruerkgha45lblc2u4dl3gopcor…` · SHA-1 `B0:BA:51:60:59:B8:31:06:6F:B1:B4:B4:5A:9B:65:6D:68:E8:6A:C4` |
+| Android client (EAS yükleme anahtarı) | `353301880439-kvmn0i52leb1vem50kd41uqplu1a383l…` · SHA-1 `FE:EE:E2:FA:41:8E:CC:77:02:FD:D4:01:8E:C1:BE:BA:F3:6C:57:9B` |
+
+Play'den indirilen uygulama Play imzasıyla, EAS'tan doğrudan kurulan `.apk`/development build ise yükleme anahtarıyla imzalanır; ikisi için de istemci var.
+
 ## 1. Supabase
 
 1. Supabase panelinde projeni aç → **SQL Editor** → `supabase/migrations/20261214000000_progress.sql` dosyasının içeriğini yapıştır → **Run**.
