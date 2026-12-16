@@ -11,11 +11,14 @@ import { Text } from '@/components/ui/text';
 import { deleteAccount, signOut, useAuth } from '@/features/auth/store';
 import { levelFromXp } from '@/features/game/engine';
 import { useProgress } from '@/features/progress/store';
+import { setSfxEnabled, useSfxEnabled } from '@/features/sound/sfx';
 import { LINKS, openLink } from '@/lib/links';
+import { THEME } from '@/lib/theme';
 import { router } from 'expo-router';
-import { ArrowLeft, Cloud, LogOut, Mail, ShieldCheck, Smartphone, Trash } from 'lucide-react-native';
+import { ArrowLeft, Cloud, LogOut, Mail, ShieldCheck, Smartphone, Trash, Volume2, VolumeX } from 'lucide-react-native';
+import { useColorScheme } from 'nativewind';
 import * as React from 'react';
-import { View } from 'react-native';
+import { Pressable, Switch, View } from 'react-native';
 
 /** Hesap: misafirse girişe davet, giriş yapmışsa profil + eşitleme + çıkış/silme. */
 export default function AccountScreen() {
@@ -89,6 +92,10 @@ export default function AccountScreen() {
         </Section>
       ) : null}
 
+      <Section title="Ayarlar">
+        <SoundSetting />
+      </Section>
+
       <Section title="Hakkında">
         <View className="gap-2">
           <Button label="Gizlilik politikası" icon={ShieldCheck} variant="outline" block haptic={false} onPress={() => openLink(LINKS.privacy)} />
@@ -130,6 +137,39 @@ export default function AccountScreen() {
         }}
       />
     </Screen>
+  );
+}
+
+/** Ses efektleri anahtarı: satırın tamamı dokunulabilir (44pt+), ekran okuyucuya tek bir anahtar olarak görünür. */
+function SoundSetting() {
+  const enabled = useSfxEnabled();
+  const { colorScheme } = useColorScheme();
+  const t = THEME[colorScheme ?? 'light'];
+  return (
+    <Card padding="none">
+      <Pressable
+        accessibilityRole="switch"
+        accessibilityState={{ checked: enabled }}
+        accessibilityLabel="Ses efektleri"
+        accessibilityHint="Geri sayım, doğru ve yanlış cevap seslerini açar ya da kapatır"
+        onPress={() => setSfxEnabled(!enabled)}
+        className="min-h-14 flex-row items-center gap-3 px-4 py-3 active:opacity-80">
+        <Icon as={enabled ? Volume2 : VolumeX} tokenSize="md" className="text-primary" />
+        <View className="flex-1 gap-0.5">
+          <Text variant="callout">Ses efektleri</Text>
+          <Text variant="caption">Geri sayım, doğru ve yanlış cevap sesleri</Text>
+        </View>
+        <Switch
+          value={enabled}
+          onValueChange={setSfxEnabled}
+          trackColor={{ false: t.muted, true: t.primary }}
+          thumbColor={t.card}
+          ios_backgroundColor={t.muted}
+          importantForAccessibility="no-hide-descendants"
+          accessibilityElementsHidden
+        />
+      </Pressable>
+    </Card>
   );
 }
 

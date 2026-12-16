@@ -1,4 +1,4 @@
-import { CATEGORIES, getCategory } from '@/features/game/data';
+import { CATEGORIES, getCategory, getLevel } from '@/features/game/data';
 import { levelFromXp } from '@/features/game/engine';
 import { DAILY_GOAL, useHydrated, useProgress } from '@/features/progress/store';
 import * as React from 'react';
@@ -44,7 +44,9 @@ export function useDashboard(demo?: DemoState) {
         subtitle: c.subtitle,
         icon: c.icon,
         tone: c.tone,
-        difficulty: c.difficulty,
+        difficulty: getLevel(c.level).difficulty,
+        level: c.level,
+        levelLabel: getLevel(c.level).label,
         total: c.words.length,
         solved: empty ? 0 : (p.solved[c.id] ?? 0),
         stars: empty ? 0 : (p.stars[c.id] ?? 0),

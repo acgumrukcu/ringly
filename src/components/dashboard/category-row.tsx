@@ -4,7 +4,35 @@ import { Progress } from '@/components/ui/progress';
 import { Text } from '@/components/ui/text';
 import type { Category, CategoryIcon, Tone } from '@/features/dashboard/types';
 import { cn } from '@/lib/utils';
-import { Briefcase, ChevronRight, MessageCircle, Plane, Sparkles, Star, Utensils, type LucideIcon } from 'lucide-react-native';
+import {
+  BookOpen,
+  BookText,
+  Briefcase,
+  ChevronRight,
+  ClipboardCheck,
+  FlaskConical,
+  GraduationCap,
+  HeartPulse,
+  House,
+  Laptop,
+  Leaf,
+  Lightbulb,
+  MessageCircle,
+  Newspaper,
+  PawPrint,
+  PenLine,
+  Plane,
+  Scale,
+  School,
+  ShoppingBag,
+  Smile,
+  Sparkles,
+  Star,
+  Trophy,
+  Users,
+  Utensils,
+  type LucideIcon,
+} from 'lucide-react-native';
 import * as React from 'react';
 import { View } from 'react-native';
 
@@ -14,6 +42,25 @@ const ICONS: Record<CategoryIcon, LucideIcon> = {
   travel: Plane,
   business: Briefcase,
   genz: Sparkles,
+  home: House,
+  family: Users,
+  animals: PawPrint,
+  health: HeartPulse,
+  school: School,
+  shopping: ShoppingBag,
+  emotions: Smile,
+  nature: Leaf,
+  sports: Trophy,
+  tech: Laptop,
+  society: Newspaper,
+  science: FlaskConical,
+  academic: BookOpen,
+  abstract: Lightbulb,
+  law: Scale,
+  exam: ClipboardCheck,
+  writing: PenLine,
+  campus: GraduationCap,
+  reading: BookText,
 };
 
 // Tailwind sınıfları dinamik birleştirilemez (`bg-tone-${n}` taranmaz) → tam sınıf adları tabloda.
@@ -31,7 +78,7 @@ export function CategoryRow({ category, onPress }: { category: Category; onPress
   return (
     <PressableScale
       onPress={onPress}
-      accessibilityLabel={`${category.name}, ${category.difficulty}. ${
+      accessibilityLabel={`${category.name}, ${category.levelLabel}, ${category.difficulty}. ${
         started ? `${category.solved} / ${category.total} kelime, ${category.stars} yıldız` : 'Henüz oynanmadı'
       }`}
       accessibilityHint="Turu başlatır"
@@ -61,7 +108,7 @@ export function CategoryRow({ category, onPress }: { category: Category; onPress
           </View>
         ) : (
           <Text variant="subhead" numberOfLines={1}>
-            {category.difficulty} · {category.subtitle}
+            {category.subtitle}
           </Text>
         )}
       </View>

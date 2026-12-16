@@ -15,7 +15,7 @@ const cardVariants = cva('rounded-lg', {
       /** Ekran başına en fazla bir "hero" kart. */
       hero: 'bg-hero',
     },
-    padding: { md: 'p-4', lg: 'p-5' },
+    padding: { none: 'p-0 overflow-hidden', md: 'p-4', lg: 'p-5' },
   },
   defaultVariants: { variant: 'surface', padding: 'md' },
 });

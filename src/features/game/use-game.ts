@@ -1,5 +1,6 @@
 import type { LetterState } from '@/features/dashboard/types';
 import { finishRound, type RoundResult } from '@/features/progress/store';
+import { playSfx, prepareSfx } from '@/features/sound/sfx';
 import * as Haptics from 'expo-haptics';
 import * as React from 'react';
 import { AppState } from 'react-native';
@@ -68,6 +69,10 @@ function reducer(s: GameState, a: Action): GameState {
   }
 }
 
+/** Son kaç saniyede tık sesi çalar; son `URGENT_FROM` saniyede daha tiz tık. */
+const TICK_FROM = 10;
+const URGENT_FROM = 3;
+
 /** Doğru cevaptan sonra / yanlıştan sonra (doğrusunu okuyabilmek için) bekleme. */
 const ADVANCE_MS = { correct: 650, wrong: 1500 } as const;
 
@@ -92,7 +97,14 @@ export function useGame(category: CategoryDef, totalSeconds: number, onFinish: (
     onFinish(finishRound(category.id, st.states, st.points, timeBonus(st.states, left)));
   }, [category.id, onFinish]);
 
+  // Tur başlangıcı: sesleri hazırla ve kısa bir başlama sesi çal.
+  React.useEffect(() => {
+    prepareSfx();
+    playSfx('start');
+  }, []);
+
   // Saat: 250ms'de bir kalan süreyi hesapla; arka planda dur.
+  // Son saniyelerde geri sayım sesi + dokunsal; süre bitince bitiş sesi.
   React.useEffect(() => {
     let paused = false;
     let lastSecond = -1;
@@ -103,8 +115,13 @@ export function useGame(category: CategoryDef, totalSeconds: number, onFinish: (
       if (left === lastSecond) return;
       lastSecond = left;
       setSecondsLeft(left);
-      if (left <= 0) finish();
-      else if (left <= 5) Haptics.selectionAsync().catch(() => {});
+      if (left <= 0) {
+        playSfx('timeUp');
+        finish();
+        return;
+      }
+      if (left <= TICK_FROM) playSfx(left <= URGENT_FROM ? 'tickUrgent' : 'tick');
+      if (left <= 5) Haptics.selectionAsync().catch(() => {});
     }, 250);
     const sub = AppState.addEventListener('change', (st) => {
       if (st !== 'active' && !paused) {
@@ -121,9 +138,10 @@ export function useGame(category: CategoryDef, totalSeconds: number, onFinish: (
     };
   }, [finish]);
 
-  // Geri bildirim → dokunsal + kısa bekleme → sıradaki harf.
+  // Geri bildirim → ses + dokunsal + kısa bekleme → sıradaki harf.
   React.useEffect(() => {
     if (!s.feedback) return;
+    playSfx(s.feedback.kind);
     Haptics.notificationAsync(
       s.feedback.kind === 'correct' ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Error
     ).catch(() => {});

@@ -1,5 +1,6 @@
 import '../../global.css';
 
+import { AnimatedSplash } from '@/components/brand/animated-splash';
 import { initAuth, useAuth } from '@/features/auth/store';
 import { useHydrated } from '@/features/progress/store';
 import { NAV_THEME } from '@/lib/theme';
@@ -18,7 +19,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useColorScheme } from 'nativewind';
 import * as React from 'react';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
-import { Platform, useColorScheme as useSystemScheme } from 'react-native';
+import { Platform, View, useColorScheme as useSystemScheme } from 'react-native';
 
 export { ErrorBoundary } from 'expo-router';
 
@@ -55,14 +56,25 @@ export default function RootLayout() {
   // söküp takmamak için bir kez açıldıktan sonra hep çizilir.
   const [booted, setBooted] = React.useState(false);
   React.useEffect(() => {
-    if (ready && !booted) {
-      setBooted(true);
-      SplashScreen.hideAsync();
-    }
+    if (ready && !booted) setBooted(true);
   }, [ready, booted]);
 
-  if (!booted) return null;
+  // Yerel (statik) splash → aynı karede başlayan animasyonlu splash → uygulama.
+  const [splashDone, setSplashDone] = React.useState(false);
+  const hideNative = React.useCallback(() => {
+    SplashScreen.hideAsync().catch(() => {});
+  }, []);
+  const finishSplash = React.useCallback(() => setSplashDone(true), []);
 
+  return (
+    <View style={{ flex: 1 }}>
+      {booted ? <App scheme={scheme} entered={entered} /> : null}
+      {splashDone ? null : <AnimatedSplash ready={booted} onFirstFrame={hideNative} onDone={finishSplash} />}
+    </View>
+  );
+}
+
+function App({ scheme, entered }: { scheme: 'light' | 'dark'; entered: boolean }) {
   return (
     <KeyboardProvider>
       <ThemeProvider value={NAV_THEME[scheme]}>

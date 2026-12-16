@@ -18,7 +18,11 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.keyofsoftware.ringly"
+      "package": "com.keyofsoftware.ringly",
+      "blockedPermissions": [
+        "android.permission.FOREGROUND_SERVICE_MICROPHONE",
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "bundler": "metro"
@@ -34,11 +38,21 @@
           "resizeMode": "contain",
           "backgroundColor": "#F4F9F9",
           "dark": {
+            "image": "./assets/splash-icon-dark.png",
             "backgroundColor": "#091112"
           }
         }
       ],
-      "expo-dev-client"
+      "expo-dev-client",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false,
+          "enableBackgroundRecording": false
+        }
+      ]
     ],
     "scheme": "ringly",
     "extra": {

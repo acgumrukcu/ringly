@@ -1,6 +1,10 @@
 export type LetterState = 'idle' | 'correct' | 'wrong' | 'passed';
 
-export type CategoryIcon = 'everyday' | 'food' | 'travel' | 'business' | 'genz';
+export type CategoryIcon =
+  | 'everyday' | 'food' | 'travel' | 'business' | 'genz'
+  | 'home' | 'family' | 'animals' | 'health' | 'school' | 'shopping'
+  | 'emotions' | 'nature' | 'sports' | 'tech' | 'society' | 'science'
+  | 'academic' | 'abstract' | 'law' | 'exam' | 'writing' | 'campus' | 'reading';
 export type Tone = 1 | 2 | 3 | 4 | 5;
 
 export type Category = {
@@ -10,6 +14,9 @@ export type Category = {
   icon: CategoryIcon;
   tone: Tone;
   difficulty: 'Kolay' | 'Orta' | 'Zor';
+  /** Seviye kimliği (A1…C1, YDS, IELTS, TOEFL, EXTRA) ve kısa etiketi (A1, YDS, Ekstra). */
+  level: string;
+  levelLabel: string;
   solved: number;
   total: number;
   stars: 0 | 1 | 2 | 3;
