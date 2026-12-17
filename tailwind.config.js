@@ -27,6 +27,9 @@ module.exports = {
         destructive: pair('destructive'),
         /** Ekran başına tek vurgulu yüzey; dark'ta parlak primary yerine derin ton. */
         hero: pair('hero'),
+        /** Kadran: kobalt halka, üstündeki harfler, iç porselen yüz. */
+        dial: { DEFAULT: token('dial'), rim: token('dial-rim'), foreground: token('dial-foreground'), correct: token('dial-correct'), wrong: token('dial-wrong') },
+        face: token('face'),
         tone: {
           1: token('tone-1'),
           2: token('tone-2'),
@@ -37,17 +40,20 @@ module.exports = {
       },
       // Native'de fontWeight özel fontu seçmez: her ağırlık ayrı bir aile adıdır.
       fontFamily: {
-        display: ['Fredoka_600SemiBold'],
-        'display-bold': ['Fredoka_700Bold'],
-        sans: ['PlusJakartaSans_400Regular'],
-        'sans-medium': ['PlusJakartaSans_500Medium'],
-        'sans-semibold': ['PlusJakartaSans_600SemiBold'],
-        'sans-bold': ['PlusJakartaSans_700Bold'],
+        // Big Shoulders Display: dar, tabela/kadran yazısı. Rakamlar, harfler, büyük başlıklar.
+        display: ['BigShouldersDisplay_800ExtraBold'],
+        'display-bold': ['BigShouldersDisplay_900Black'],
+        // Instrument Sans: arayüz metni.
+        sans: ['InstrumentSans_400Regular'],
+        'sans-medium': ['InstrumentSans_500Medium'],
+        'sans-semibold': ['InstrumentSans_600SemiBold'],
+        'sans-bold': ['InstrumentSans_700Bold'],
       },
       // Tip ölçeği: [boyut, satır yüksekliği]. Yalnızca bu adlar kullanılır.
       fontSize: {
-        display: ['34px', { lineHeight: '40px', letterSpacing: '-0.5px' }],
-        title1: ['28px', { lineHeight: '34px', letterSpacing: '-0.3px' }],
+        // display/title1 dar Big Shoulders ile dizilir: aynı okunurluk için bir kademe büyük.
+        display: ['48px', { lineHeight: '50px', letterSpacing: '0.2px' }],
+        title1: ['36px', { lineHeight: '40px', letterSpacing: '0.2px' }],
         title2: ['22px', { lineHeight: '28px' }],
         title3: ['18px', { lineHeight: '24px' }],
         body: ['16px', { lineHeight: '24px' }],
@@ -57,11 +63,12 @@ module.exports = {
         caption: ['12px', { lineHeight: '16px' }],
       },
       borderRadius: {
-        sm: '8px',
-        md: '12px',
-        lg: '16px',
-        xl: '20px',
-        '2xl': '24px',
+        // Panel köşeleri: ölçülü. Daire yalnızca kadran ve rozetlerde.
+        sm: '6px',
+        md: '10px',
+        lg: '14px',
+        xl: '18px',
+        '2xl': '22px',
       },
       borderWidth: {
         hairline: hairlineWidth(),

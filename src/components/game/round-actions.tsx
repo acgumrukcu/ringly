@@ -31,7 +31,7 @@ export function RoundActions({ locked, canHint, onPass, onHint, compact }: Props
         label={compact ? 'İpucu' : 'İpucu (−5)'}
         accessibilityLabel="İpucu, 5 puan düşer"
         icon={Lightbulb}
-        variant="outline"
+        variant="secondary"
         size={size}
         className={cn(!compact && 'flex-1')}
         onPress={onHint}

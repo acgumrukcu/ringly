@@ -30,16 +30,16 @@ export default function ResultScreen() {
             icon={RotateCcw}
             variant="accent"
             size="lg"
-            className="flex-[1.4]"
+            className="flex-1"
             onPress={() => router.replace(`/play/${category.id}`)}
           />
         </View>
       }>
       <ResultSummary result={result} categoryName={category.name} totalXp={xp} />
       <Section title="Kelimeleri tekrar et">
-        <View className="gap-2">
-          {order.map(({ word, state }) => (
-            <WordReviewRow key={word.letter} word={word} state={state} />
+        <View className="border-y border-border">
+          {order.map(({ word, state }, i) => (
+            <WordReviewRow key={word.letter} first={i === 0} word={word} state={state} />
           ))}
         </View>
       </Section>

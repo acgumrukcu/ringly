@@ -8,6 +8,7 @@ import * as React from 'react';
 import { ActivityIndicator, View } from 'react-native';
 
 /**
+ * Kadran dili: düğmeler alet panelindeki tuşlar gibi; dolu ya da 2pt mürekkep çerçeveli.
  * Ekranda en fazla BİR `primary` (veya `accent`) buton olur. Geri kalanı secondary/outline/ghost.
  * Yükseklikler 4pt ızgarada ve hepsi ≥ 44pt.
  */
@@ -15,13 +16,14 @@ const buttonVariants = cva('flex-row items-center justify-center gap-2 rounded-m
   variants: {
     variant: {
       primary: 'bg-primary',
-      accent: 'bg-accent',
-      secondary: 'bg-secondary',
+      /** Pirinç tuş: oyundaki ana eylem (Gönder). */
+      accent: 'border-2 border-foreground bg-accent dark:border-accent',
+      secondary: 'border-2 border-foreground/85 bg-transparent',
       outline: 'border border-border bg-transparent',
       ghost: 'bg-transparent',
       destructive: 'bg-destructive',
       /** Onay diyaloglarında ikincil yıkıcı eylem (Çık, Sil). */
-      destructiveSoft: 'bg-destructive/10',
+      destructiveSoft: 'border-2 border-destructive bg-transparent',
     },
     size: {
       sm: 'h-11 px-4',
@@ -38,7 +40,7 @@ const buttonTextVariants = cva('font-sans-semibold', {
     variant: {
       primary: 'text-primary-foreground',
       accent: 'text-accent-foreground',
-      secondary: 'text-secondary-foreground',
+      secondary: 'text-foreground',
       outline: 'text-foreground',
       ghost: 'text-primary',
       destructive: 'text-destructive-foreground',

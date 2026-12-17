@@ -22,7 +22,7 @@ export function GameHeader({ title, points, streak, onClose, actions }: Props) {
         <View className="flex-1 flex-row">{actions}</View>
       ) : (
         <View className="flex-1 items-center">
-          <Text variant="label" numberOfLines={1}>
+          <Text variant="callout" className="font-sans-semibold" numberOfLines={1}>
             {title}
           </Text>
           <View className="min-h-4 flex-row items-center gap-1">
@@ -40,8 +40,8 @@ export function GameHeader({ title, points, streak, onClose, actions }: Props) {
       <View
         accessible
         accessibilityLabel={`${points} puan`}
-        className="h-11 min-w-11 flex-row items-center justify-center gap-1 rounded-full bg-accent px-4">
-        <Text variant="numeric" className="text-title3 text-accent-foreground">
+        className="h-11 min-w-11 flex-row items-center justify-end">
+        <Text variant="numeric" className="text-title1 text-foreground">
           {points}
         </Text>
       </View>

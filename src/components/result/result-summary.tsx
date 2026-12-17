@@ -1,12 +1,10 @@
-import { StatTile } from '@/components/dashboard/stat-tile';
-import { Card } from '@/components/ui/card';
+import { StatRow, StatTile } from '@/components/dashboard/stat-tile';
 import { Icon } from '@/components/ui/icon';
 import { Progress } from '@/components/ui/progress';
 import { Text } from '@/components/ui/text';
 import { levelFromXp } from '@/features/game/engine';
 import type { RoundResult } from '@/features/progress/store';
-import { cn } from '@/lib/utils';
-import { PartyPopper, Star, Trophy } from 'lucide-react-native';
+
 import * as React from 'react';
 import { View } from 'react-native';
 
@@ -20,62 +18,56 @@ export function ResultSummary({ result, categoryName, totalXp }: Props) {
 
   return (
     <View className="gap-6">
-      <View className="items-center gap-2 pt-4">
+      <View className="items-center gap-1 pt-4">
         <Text variant="subhead">{categoryName}</Text>
-        <Text variant="display" accessibilityLabel={`${total} puan`} className="text-[56px] leading-[60px]" style={{ fontVariant: ['tabular-nums'] }}>
+        <Text
+          variant="display"
+          accessibilityLabel={`${total} puan`}
+          className="text-[88px] leading-[90px]"
+          style={{ fontVariant: ['tabular-nums'] }}>
           {total}
         </Text>
         <Text variant="caption">tur puanı</Text>
-        <View accessible accessibilityLabel={`${result.stars} / 3 yıldız`} className="mt-1 flex-row gap-2">
+        {/* Yıldızlar: kadran çentiği gibi yükselen üç pirinç çubuk */}
+        <View accessible accessibilityLabel={`${result.stars} / 3 yıldız`} className="mt-3 h-10 flex-row items-end gap-2">
           {[1, 2, 3].map((i) => (
-            <Icon
-              key={i}
-              as={Star}
-              size={32}
-              strokeWidth={2}
-              className={i <= result.stars ? 'text-warning' : 'text-border'}
-              fill={i <= result.stars ? 'currentColor' : 'transparent'}
-            />
+            <View key={i} className={i <= result.stars ? 'bg-accent' : 'bg-foreground/15'} style={{ width: 12, height: 16 + i * 8, borderRadius: 2 }} />
           ))}
         </View>
         {result.newBest && result.correct > 0 ? (
-          <View className="mt-1 flex-row items-center gap-1.5 rounded-full bg-accent/25 px-3 py-1.5">
-            <Icon as={Trophy} tokenSize="sm" className="text-foreground" />
-            <Text variant="label">Bu kategoride yeni rekor</Text>
-          </View>
+          <Text variant="label" className="mt-2 text-primary">
+            Bu kategoride yeni rekor
+          </Text>
         ) : null}
       </View>
 
-      <View className="flex-row gap-3">
+      <StatRow>
         <StatTile value={String(result.correct)} label="Doğru" />
         <StatTile value={String(result.wrong)} label="Yanlış" />
         <StatTile value={String(result.empty)} label="Boş" />
-      </View>
+      </StatRow>
 
-      <Card variant={leveledUp ? 'hero' : 'surface'} className="gap-3">
+      <View className="gap-3">
         {leveledUp ? (
-          <View className="flex-row items-center gap-2">
-            <Icon as={PartyPopper} tokenSize="md" className="text-accent" />
-            <Text variant="title3" className="text-hero-foreground">
-              Seviye atladın: {level.name}
-            </Text>
-          </View>
+          <Text variant="title1" className="text-primary">
+            Seviye atladın: {level.name}
+          </Text>
         ) : null}
         <View className="flex-row items-center justify-between">
-          <Text variant="label" className={cn(leveledUp && 'text-hero-foreground')}>
-            Seviye {level.number} · {level.name}
+          <Text variant="label">
+            Seviye {level.number}, {level.name}
           </Text>
-          <Text variant="label" className={leveledUp ? 'text-accent' : 'text-primary'}>
+          <Text variant="label" className="text-primary">
             +{total} XP{result.bonus ? ` (süre +${result.bonus})` : ''}
           </Text>
         </View>
         <Progress
           value={level.xp / level.xpForNext}
-          className={cn('h-2.5', leveledUp && 'bg-hero-foreground/15')}
+          className="h-1 rounded-none bg-foreground/15"
           indicatorClassName="bg-accent"
           accessibilityLabel={`Seviye ilerlemesi, ${level.xp} / ${level.xpForNext} XP`}
         />
-      </Card>
+      </View>
     </View>
   );
 }

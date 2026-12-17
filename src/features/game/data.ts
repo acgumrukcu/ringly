@@ -24,11 +24,11 @@ export type LevelId = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'YDS' | 'IELTS' | 'TOEF
 export type LevelGroup = 'cefr' | 'exam' | 'extra';
 
 export const LEVELS: { id: LevelId; label: string; title: string; description: string; group: LevelGroup; difficulty: Difficulty }[] = [
-  { id: 'A1', label: 'A1', title: 'A1 · Başlangıç', description: 'Günlük hayatın en temel kelimeleri', group: 'cefr', difficulty: 'Kolay' },
-  { id: 'A2', label: 'A2', title: 'A2 · Temel', description: 'Alışveriş, sağlık, okul gibi tanıdık konular', group: 'cefr', difficulty: 'Kolay' },
-  { id: 'B1', label: 'B1', title: 'B1 · Orta', description: 'Duygular, iş hayatı ve doğa üzerine konuşmak', group: 'cefr', difficulty: 'Orta' },
-  { id: 'B2', label: 'B2', title: 'B2 · Orta üstü', description: 'Teknoloji, medya ve bilim konularında rahat olmak', group: 'cefr', difficulty: 'Orta' },
-  { id: 'C1', label: 'C1', title: 'C1 · İleri', description: 'Akademik ve soyut dil, hukuk ve siyaset', group: 'cefr', difficulty: 'Zor' },
+  { id: 'A1', label: 'A1', title: 'A1, başlangıç', description: 'Günlük hayatın en temel kelimeleri', group: 'cefr', difficulty: 'Kolay' },
+  { id: 'A2', label: 'A2', title: 'A2, temel', description: 'Alışveriş, sağlık, okul gibi tanıdık konular', group: 'cefr', difficulty: 'Kolay' },
+  { id: 'B1', label: 'B1', title: 'B1, orta', description: 'Duygular, iş hayatı ve doğa üzerine konuşmak', group: 'cefr', difficulty: 'Orta' },
+  { id: 'B2', label: 'B2', title: 'B2, orta üstü', description: 'Teknoloji, medya ve bilim konularında rahat olmak', group: 'cefr', difficulty: 'Orta' },
+  { id: 'C1', label: 'C1', title: 'C1, ileri', description: 'Akademik ve soyut dil, hukuk ve siyaset', group: 'cefr', difficulty: 'Zor' },
   { id: 'YDS', label: 'YDS', title: 'YDS / YÖKDİL', description: 'ÖSYM sınavlarında sık çıkan kelimeler', group: 'exam', difficulty: 'Zor' },
   { id: 'IELTS', label: 'IELTS', title: 'IELTS', description: 'Academic Writing ve Speaking için kelimeler', group: 'exam', difficulty: 'Zor' },
   { id: 'TOEFL', label: 'TOEFL', title: 'TOEFL iBT', description: 'Kampüs dinlemeleri ve akademik okuma metinleri', group: 'exam', difficulty: 'Zor' },

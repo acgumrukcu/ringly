@@ -49,7 +49,9 @@ export function Section({ title, action, children }: { title: string; action?: R
   return (
     <View className="gap-3">
       <View className="min-h-11 flex-row items-center justify-between">
-        <Text variant="title3">{title}</Text>
+        <Text variant="title2" className="font-display text-[26px] leading-[30px]">
+          {title}
+        </Text>
         {action}
       </View>
       {children}

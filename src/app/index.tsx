@@ -1,18 +1,17 @@
-import { CategoryRow } from '@/components/dashboard/category-row';
-import { ContinueCard } from '@/components/dashboard/continue-card';
+import { CategoryList, CategoryRow } from '@/components/dashboard/category-row';
+import { ContinueCard, FirstRoundCard } from '@/components/dashboard/continue-card';
 import { DashboardHeader } from '@/components/dashboard/dashboard-header';
 import { DashboardSkeleton } from '@/components/dashboard/dashboard-skeleton';
 import { LevelCard } from '@/components/dashboard/level-card';
 import { LevelPicker } from '@/components/dashboard/level-picker';
-import { StatTile } from '@/components/dashboard/stat-tile';
+import { StatRow, StatTile } from '@/components/dashboard/stat-tile';
 import { Screen, Section } from '@/components/ui/screen';
 import { Segmented } from '@/components/ui/segmented';
-import { EmptyState, ErrorState } from '@/components/ui/state-views';
+import { ErrorState } from '@/components/ui/state-views';
 import { useDashboard, type DemoState } from '@/features/dashboard/use-dashboard';
 import { PACE_LABEL, PACE_SECONDS, type LevelId, type Pace } from '@/features/game/data';
 import { setPace } from '@/features/progress/store';
 import { router, useLocalSearchParams } from 'expo-router';
-import { CircleDashed } from 'lucide-react-native';
 import * as React from 'react';
 import { View } from 'react-native';
 
@@ -68,28 +67,22 @@ export default function DashboardScreen() {
 
   return (
     <Screen>
-      <DashboardHeader />
+      <DashboardHeader level={data.level} />
 
       <LevelCard level={data.level} streakDays={data.streakDays} dailyGoal={data.dailyGoal} />
 
       {data.lastRound ? (
         <ContinueCard round={data.lastRound} onContinue={() => play(data.lastRound!.categoryId)} />
       ) : (
-        <EmptyState
-          icon={CircleDashed}
-          title="İlk çemberini tamamla"
-          description="26 harf, tek tur. Kolay bir kategoriyle başla; ilerlemen burada görünecek."
-          actionLabel="Günlük Kelimeler ile başla"
-          onAction={() => play('everyday')}
-        />
+        <FirstRoundCard onStart={() => play('everyday')} />
       )}
 
       {!isNew ? (
-        <View className="flex-row gap-3">
+        <StatRow>
           <StatTile value={String(data.stats.games)} label="Oyun" />
           <StatTile value={String(data.stats.words)} label="Doğru kelime" />
           <StatTile value={`%${Math.round(data.stats.accuracy * 100)}`} label="İsabet" />
-        </View>
+        </StatRow>
       ) : null}
 
       <Section title="Tur süresi">
@@ -104,11 +97,13 @@ export default function DashboardScreen() {
       <Section title="Kategoriler">
         <View className="gap-3">
           <LevelPicker value={level} onChange={setLevel} counts={counts} />
-          {data.categories
-            .filter((c) => c.level === level)
-            .map((c) => (
-              <CategoryRow key={c.id} category={c} onPress={() => play(c.id)} />
-            ))}
+          <CategoryList>
+            {data.categories
+              .filter((c) => c.level === level)
+              .map((c, i) => (
+                <CategoryRow key={c.id} first={i === 0} category={c} onPress={() => play(c.id)} />
+              ))}
+          </CategoryList>
         </View>
       </Section>
     </Screen>

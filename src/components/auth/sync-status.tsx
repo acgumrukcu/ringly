@@ -18,7 +18,7 @@ const ago = (t: number) => {
 
 const VIEW: Record<Exclude<SyncStatus, 'off'>, { icon: LucideIcon; tone: string; text: (t: number | null) => string }> = {
   syncing: { icon: RefreshCw, tone: 'text-muted-foreground', text: () => 'Eşitleniyor…' },
-  synced: { icon: CloudCheck, tone: 'text-success', text: (t) => `İlerlemen bulutta · ${t ? ago(t) : 'az önce'}` },
+  synced: { icon: CloudCheck, tone: 'text-success', text: (t) => `İlerlemen bulutta, ${t ? ago(t) : 'az önce'} eşitlendi` },
   offline: { icon: CloudOff, tone: 'text-warning', text: () => 'Çevrimdışı. İlerlemen telefonda, bağlantı gelince gönderilecek.' },
   error: { icon: TriangleExclamationPoint, tone: 'text-destructive', text: () => 'Eşitlenemedi. Biraz sonra tekrar dene.' },
 };

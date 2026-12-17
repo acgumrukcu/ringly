@@ -21,7 +21,7 @@ const textVariants = cva('text-foreground', {
       label: 'font-sans-semibold text-label',
       caption: 'font-sans-medium text-caption text-muted-foreground',
       /** Skor, XP, sayaç: rakamlar sabit genişlikte, zıplamaz. */
-      numeric: 'font-display text-title2',
+      numeric: 'font-display text-title2 tracking-[0.5px]',
     },
   },
   defaultVariants: { variant: 'body' },

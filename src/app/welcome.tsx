@@ -51,8 +51,8 @@ export default function WelcomeScreen() {
           </LetterRing>
         </View>
         <View className="items-center gap-2 px-2">
-          <Text variant="title2" className="text-center">
-            Her gün bir tur, her turda 26 kelime
+          <Text variant="title1" className="text-center" accessibilityRole="header">
+            {'Her gün bir tur,\n26 kelime'}
           </Text>
           <Text variant="subhead" className="max-w-[320px] text-center">
             Türkçe anlamı oku, İngilizcesini yaz. Seri yap, seviye atla, ilerlemeni hiç kaybetme.

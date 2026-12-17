@@ -13,7 +13,7 @@ import Animated, {
   withTiming,
   type SharedValue,
 } from 'react-native-reanimated';
-import Svg, { Path } from 'react-native-svg';
+import Svg, { Circle, Path } from 'react-native-svg';
 
 /**
  * Açılış animasyonu. Yerel (statik) splash'in hemen ardından aynı karede başlar:
@@ -29,21 +29,22 @@ const N = 26;
 /** Yerel splash: 1024px görsel, içerik %64 ölçekli, imageWidth 160 → içerik kutusu 102.4dp. */
 const BOX = 160 * 0.64;
 const RADIUS = BOX * 0.35;
-const DOT = BOX * 0.036 * 2;
+const DOT = BOX * 0.03 * 2;
 const GROW = 1.35;
 const LAP_MS = 1100;
 const MIN_SHOW_MS = LAP_MS + 250;
 
 export const SPLASH_COLORS = {
-  light: { bg: '#F4F9F9', r: '#155A5E', idle: 'rgba(21,90,94,0.18)' },
-  dark: { bg: '#091112', r: '#F3FBFA', idle: 'rgba(243,251,250,0.22)' },
+  light: { bg: '#E7EBEE', r: '#14234F', idle: 'rgba(230,236,255,0.35)', dial: '#1D3FAE', rim: '#16318A', face: '#F3F5F7' },
+  dark: { bg: '#0F1733', r: '#E7ECF7', idle: 'rgba(230,236,255,0.35)', dial: '#2447C4', rim: '#16318A', face: '#1A2550' },
 } as const;
-const HEAD = '#F7D94C';
-const TRAIL = '#3DBA6A';
+/** Pirinç baş ve açık yeşil iz: oyundaki aktif harf ve doğru cevap renkleri. */
+const HEAD = '#E9C46A';
+const TRAIL = '#86E7B0';
 
-/** Fredoka SemiBold "R", 100×100 kutuya yerleştirilmiş (fontlar yüklenmeden çizilebilsin diye vektör). */
+/** Big Shoulders Display Black "R", 100×100 kutuya yerleştirilmiş (fontlar yüklenmeden çizilebilsin diye vektör). */
 const R_PATH =
-  'M41.05 66.03Q39.4 66.03 38.66 65.52Q37.93 65.02 37.77 64.19Q37.6 63.36 37.6 62.49V37.32Q37.6 36.45 37.77 35.67Q37.93 34.89 38.66 34.38Q39.4 33.87 41.1 33.87H50.67Q52.55 33.87 54.53 34.56Q56.51 35.25 58.17 36.68Q59.82 38.11 60.83 40.22Q61.85 42.34 61.85 45.24Q61.85 47.17 61.27 48.96Q60.7 50.76 59.55 52.27Q58.4 53.79 56.69 54.87Q54.99 55.95 52.78 56.41H44.6V62.53Q44.6 63.41 44.41 64.21Q44.23 65.02 43.49 65.52Q42.76 66.03 41.05 66.03ZM60.47 65.11Q58.76 66.35 57.75 66.07Q56.74 65.8 55.64 64.28L47.54 52.69L55.41 51.68L61.34 60.19Q62.12 61.29 62.33 62.07Q62.54 62.85 62.1 63.54Q61.66 64.23 60.47 65.11ZM44.6 49.51H50.99Q51.63 49.51 52.32 49.26Q53.01 49.01 53.57 48.5Q54.12 48 54.49 47.17Q54.85 46.34 54.85 45.19Q54.85 43.86 54.33 42.89Q53.8 41.92 52.83 41.4Q51.86 40.87 50.58 40.87H44.6Z';
+  'M42.14 65V35H49.38Q53.58 35 55.45 36.7Q57.31 38.39 57.44 42.31Q57.48 43.36 57.49 44.15Q57.5 44.94 57.49 45.73Q57.48 46.51 57.44 47.56Q57.37 50 56.63 51.56Q55.89 53.11 54.33 53.94L57.86 65H51.89L49.04 54.88H47.77V65ZM47.77 49.92H49.38Q50.56 49.92 51.16 49.38Q51.76 48.84 51.82 47.86Q51.88 46.94 51.89 45.94Q51.91 44.94 51.89 43.93Q51.88 42.93 51.82 42.01Q51.76 41.02 51.16 40.48Q50.56 39.95 49.38 39.95H47.77Z';
 
 type Props = {
   /** Uygulama çizilmeye hazır mı (font, oturum, ilerleme). */
@@ -105,11 +106,17 @@ export function AnimatedSplash({ ready, onFirstFrame, onDone }: Props) {
       accessibilityRole="progressbar"
       accessibilityLabel="Ringly yükleniyor">
       <Animated.View style={[styles.box, ringStyle]}>
+        {/* Kadran gövdesi: kobalt halka + porselen yüz + pirinç ibre (scripts/make-splash.py ile birebir) */}
+        <Svg width={BOX} height={BOX} viewBox="0 0 100 100" style={StyleSheet.absoluteFill}>
+          <Circle cx={50} cy={50} r={42} fill={c.dial} stroke={c.rim} strokeWidth={1.6} />
+          <Circle cx={50} cy={50} r={28.5} fill={c.face} />
+        </Svg>
         {Array.from({ length: N }, (_, i) => (
           <Dot key={i} i={i} head={head} reveal={reveal} idle={c.idle} />
         ))}
         <Svg width={BOX} height={BOX} viewBox="0 0 100 100" style={StyleSheet.absoluteFill}>
           <Path d={R_PATH} fill={c.r} />
+          <Path d="M45 2 L55 2 L50 9.5 Z" fill={HEAD} />
         </Svg>
       </Animated.View>
     </Animated.View>

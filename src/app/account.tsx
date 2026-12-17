@@ -15,7 +15,7 @@ import { setSfxEnabled, useSfxEnabled } from '@/features/sound/sfx';
 import { LINKS, openLink } from '@/lib/links';
 import { THEME } from '@/lib/theme';
 import { router } from 'expo-router';
-import { ArrowLeft, Cloud, LogOut, Mail, ShieldCheck, Smartphone, Trash, Volume2, VolumeX } from 'lucide-react-native';
+import { ArrowLeft, Cloud, Compass, LogOut, Mail, ShieldCheck, Smartphone, Trash, Volume2, VolumeX } from 'lucide-react-native';
 import { useColorScheme } from 'nativewind';
 import * as React from 'react';
 import { Pressable, Switch, View } from 'react-native';
@@ -46,7 +46,7 @@ export default function AccountScreen() {
             {signedIn ? (user.name ?? 'Ringly oyuncusu') : 'Misafir oyuncu'}
           </Text>
           <Text variant="subhead" numberOfLines={1}>
-            {signedIn ? user.email : `Seviye ${level.number} · ${level.name} · ${p.xp} XP`}
+            {signedIn ? user.email : `Seviye ${level.number}, ${level.name}. ${p.xp} XP`}
           </Text>
         </View>
       </Card>
@@ -55,7 +55,7 @@ export default function AccountScreen() {
         <Section title="İlerleme">
           <Card className="gap-3">
             <Text variant="subhead">
-              Seviye {level.number} · {level.name} · {p.xp} XP · {p.games} oyun
+              Seviye {level.number}, {level.name}. {p.xp} XP, {p.games} oyun.
             </Text>
             <SyncStatusRow />
           </Card>
@@ -98,6 +98,7 @@ export default function AccountScreen() {
 
       <Section title="Hakkında">
         <View className="gap-2">
+          <Button label="Nasıl oynanır" icon={Compass} variant="outline" block haptic={false} onPress={() => router.push('/tour')} />
           <Button label="Gizlilik politikası" icon={ShieldCheck} variant="outline" block haptic={false} onPress={() => openLink(LINKS.privacy)} />
           <Button label="Destek: parsdizayn@gmail.com" icon={Mail} variant="outline" block haptic={false} onPress={() => openLink(LINKS.support)} />
         </View>

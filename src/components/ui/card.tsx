@@ -4,13 +4,14 @@ import * as React from 'react';
 import { View, type ViewProps } from 'react-native';
 
 /**
- * Kartlar gölgeyle değil yüzey rengi + hairline kenarlıkla ayrışır.
- * Kart içinde kart YOK; iç gruplama için `bg-muted` bir View ya da ayırıcı kullan.
+ * Panel: porselen yüzey + ince kenar; gölge yok (gölge yalnızca kadranda).
+ * Liste içeriği için panel yığını değil, `Rows` (çizgili satırlar) kullan.
+ * Panel içinde panel YOK.
  */
 const cardVariants = cva('rounded-lg', {
   variants: {
     variant: {
-      surface: 'border-hairline border-border bg-card',
+      surface: 'border border-border bg-card',
       muted: 'bg-muted',
       /** Ekran başına en fazla bir "hero" kart. */
       hero: 'bg-hero',

@@ -2,15 +2,16 @@ import '../../global.css';
 
 import { AnimatedSplash } from '@/components/brand/animated-splash';
 import { initAuth, useAuth } from '@/features/auth/store';
+import { useOnboarding } from '@/features/onboarding/store';
 import { useHydrated } from '@/features/progress/store';
 import { NAV_THEME } from '@/lib/theme';
-import { Fredoka_600SemiBold, Fredoka_700Bold } from '@expo-google-fonts/fredoka';
+import { BigShouldersDisplay_800ExtraBold, BigShouldersDisplay_900Black } from '@expo-google-fonts/big-shoulders-display';
 import {
-  PlusJakartaSans_400Regular,
-  PlusJakartaSans_500Medium,
-  PlusJakartaSans_600SemiBold,
-  PlusJakartaSans_700Bold,
-} from '@expo-google-fonts/plus-jakarta-sans';
+  InstrumentSans_400Regular,
+  InstrumentSans_500Medium,
+  InstrumentSans_600SemiBold,
+  InstrumentSans_700Bold,
+} from '@expo-google-fonts/instrument-sans';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import { ThemeProvider } from 'expo-router/react-navigation';
@@ -29,20 +30,23 @@ initAuth();
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
-    Fredoka_600SemiBold,
-    Fredoka_700Bold,
-    PlusJakartaSans_400Regular,
-    PlusJakartaSans_500Medium,
-    PlusJakartaSans_600SemiBold,
-    PlusJakartaSans_700Bold,
+    BigShouldersDisplay_800ExtraBold,
+    BigShouldersDisplay_900Black,
+    InstrumentSans_400Regular,
+    InstrumentSans_500Medium,
+    InstrumentSans_600SemiBold,
+    InstrumentSans_700Bold,
   });
   const system = useSystemScheme();
   const { colorScheme, setColorScheme } = useColorScheme();
   const scheme = colorScheme ?? 'light';
   const { status } = useAuth();
   const progressReady = useHydrated();
-  const ready = (loaded || !!error) && status !== 'loading' && progressReady;
+  const onboarding = useOnboarding();
+  const ready = (loaded || !!error) && status !== 'loading' && progressReady && onboarding.hydrated;
   const entered = status === 'guest' || status === 'signedIn';
+  // Tanıtım turu yalnızca yeni kurulumda: zaten oynayan (misafir/girişli) oyuncuya güncellemede gösterilmez.
+  const needTour = !onboarding.done && !entered;
 
   // Web: NativeWind `darkMode: 'class'` için kök öğeye `dark` sınıfını senkronla (native'de gerekmez).
   React.useEffect(() => {
@@ -68,13 +72,13 @@ export default function RootLayout() {
 
   return (
     <View style={{ flex: 1 }}>
-      {booted ? <App scheme={scheme} entered={entered} /> : null}
+      {booted ? <App scheme={scheme} entered={entered} needTour={needTour} /> : null}
       {splashDone ? null : <AnimatedSplash ready={booted} onFirstFrame={hideNative} onDone={finishSplash} />}
     </View>
   );
 }
 
-function App({ scheme, entered }: { scheme: 'light' | 'dark'; entered: boolean }) {
+function App({ scheme, entered, needTour }: { scheme: 'light' | 'dark'; entered: boolean; needTour: boolean }) {
   return (
     <KeyboardProvider>
       <ThemeProvider value={NAV_THEME[scheme]}>
@@ -94,7 +98,11 @@ function App({ scheme, entered }: { scheme: 'light' | 'dark'; entered: boolean }
             <Stack.Screen name="result" options={{ gestureEnabled: false, animation: 'fade' }} />
             <Stack.Screen name="account" options={{ animation: 'slide_from_right' }} />
           </Stack.Protected>
-          <Stack.Protected guard={!entered}>
+          {/* Tanıtım turu: yeni kurulumda karşılamadan önce; oyuncu sonra Hesap ekranından tekrar açabilir. */}
+          <Stack.Protected guard={needTour || entered}>
+            <Stack.Screen name="tour" options={{ animation: needTour ? 'fade' : 'slide_from_bottom' }} />
+          </Stack.Protected>
+          <Stack.Protected guard={!entered && !needTour}>
             <Stack.Screen name="welcome" options={{ animation: 'fade' }} />
           </Stack.Protected>
         </Stack>

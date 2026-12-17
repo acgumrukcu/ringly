@@ -2,7 +2,7 @@ import { Icon } from '@/components/ui/icon';
 import { PressableScale } from '@/components/ui/pressable-scale';
 import { Progress } from '@/components/ui/progress';
 import { Text } from '@/components/ui/text';
-import type { Category, CategoryIcon, Tone } from '@/features/dashboard/types';
+import type { Category, CategoryIcon } from '@/features/dashboard/types';
 import { cn } from '@/lib/utils';
 import {
   BookOpen,
@@ -27,7 +27,6 @@ import {
   ShoppingBag,
   Smile,
   Sparkles,
-  Star,
   Trophy,
   Users,
   Utensils,
@@ -63,17 +62,11 @@ const ICONS: Record<CategoryIcon, LucideIcon> = {
   reading: BookText,
 };
 
-// Tailwind sınıfları dinamik birleştirilemez (`bg-tone-${n}` taranmaz) → tam sınıf adları tabloda.
-const TONE: Record<Tone, { tile: string; fg: string; bar: string }> = {
-  1: { tile: 'bg-tone-1/15', fg: 'text-tone-1', bar: 'bg-tone-1' },
-  2: { tile: 'bg-tone-2/15', fg: 'text-tone-2', bar: 'bg-tone-2' },
-  3: { tile: 'bg-tone-3/15', fg: 'text-tone-3', bar: 'bg-tone-3' },
-  4: { tile: 'bg-tone-4/15', fg: 'text-tone-4', bar: 'bg-tone-4' },
-  5: { tile: 'bg-tone-5/15', fg: 'text-tone-5', bar: 'bg-tone-5' },
-};
-
-export function CategoryRow({ category, onPress }: { category: Category; onPress: () => void }) {
-  const t = TONE[category.tone];
+/**
+ * Kategori satırı: kutu değil, çizgili listenin bir satırı (`CategoryList` kenarları çizer).
+ * Solda tek renkli ikon, ortada ad + alt satır (ilerleme ya da açıklama), sağda yıldız çentikleri.
+ */
+export function CategoryRow({ category, onPress, first }: { category: Category; onPress: () => void; first?: boolean }) {
   const started = category.solved > 0;
   return (
     <PressableScale
@@ -82,24 +75,19 @@ export function CategoryRow({ category, onPress }: { category: Category; onPress
         started ? `${category.solved} / ${category.total} kelime, ${category.stars} yıldız` : 'Henüz oynanmadı'
       }`}
       accessibilityHint="Turu başlatır"
-      className="min-h-[76px] flex-row items-center gap-4 rounded-lg border-hairline border-border bg-card p-4">
-      <View className={cn('h-12 w-12 items-center justify-center rounded-md', t.tile)}>
-        <Icon as={ICONS[category.icon]} tokenSize="lg" className={t.fg} />
-      </View>
+      className={cn('min-h-[72px] flex-row items-center gap-4 py-3 active:bg-foreground/5', !first && 'border-t border-border')}>
+      <Icon as={ICONS[category.icon]} tokenSize="lg" className="text-primary" />
 
-      <View className="flex-1 gap-1.5">
-        <View className="flex-row items-center gap-2">
-          <Text variant="bodyStrong" numberOfLines={1} className="shrink">
-            {category.name}
-          </Text>
-          <Stars count={category.stars} />
-        </View>
+      <View className="flex-1 gap-1">
+        <Text variant="bodyStrong" numberOfLines={1}>
+          {category.name}
+        </Text>
         {started ? (
           <View className="flex-row items-center gap-3">
             <Progress
               value={category.solved / category.total}
-              className="h-1.5 flex-1"
-              indicatorClassName={t.bar}
+              className="h-1 flex-1 rounded-none bg-foreground/15"
+              indicatorClassName="bg-primary"
               accessibilityLabel={`${category.name} ilerlemesi`}
             />
             <Text variant="caption" style={{ fontVariant: ['tabular-nums'] }}>
@@ -113,25 +101,24 @@ export function CategoryRow({ category, onPress }: { category: Category; onPress
         )}
       </View>
 
+      <Stars count={category.stars} />
       <Icon as={ChevronRight} tokenSize="md" className="text-muted-foreground" />
     </PressableScale>
   );
 }
 
+/** Yıldızlar kadran çentiği gibi: üç dikey çizgi, kazanılanlar pirinç. Hiç yoksa çizilmez. */
 function Stars({ count }: { count: number }) {
   if (count === 0) return null;
   return (
-    <View className="flex-row gap-0.5">
+    <View className="flex-row items-end gap-1" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       {[1, 2, 3].map((i) => (
-        <Icon
-          key={i}
-          as={Star}
-          size={12}
-          strokeWidth={2.5}
-          className={i <= count ? 'text-warning' : 'text-border'}
-          fill={i <= count ? 'currentColor' : 'transparent'}
-        />
+        <View key={i} className={i <= count ? 'bg-accent' : 'bg-foreground/15'} style={{ width: 4, height: 8 + i * 3, borderRadius: 1 }} />
       ))}
     </View>
   );
+}
+
+export function CategoryList({ children }: { children: React.ReactNode }) {
+  return <View className="border-y border-border">{children}</View>;
 }

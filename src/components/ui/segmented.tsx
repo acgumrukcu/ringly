@@ -13,11 +13,11 @@ type Props<T extends string> = {
   accessibilityLabel: string;
 };
 
-/** Birbirini dışlayan 2–4 seçenek. Her parça ≥ 48pt yüksek. */
+/** Birbirini dışlayan 2–4 seçenek: alet panelindeki sürgülü anahtar gibi. Her parça ≥ 48pt yüksek. */
 export function Segmented<T extends string>({ options, value, onChange, accessibilityLabel }: Props<T>) {
   return (
-    <View accessibilityRole="radiogroup" accessibilityLabel={accessibilityLabel} className="flex-row gap-1 rounded-lg bg-muted p-1">
-      {options.map((o) => {
+    <View accessibilityRole="radiogroup" accessibilityLabel={accessibilityLabel} className="flex-row overflow-hidden rounded-md border-2 border-foreground">
+      {options.map((o, i) => {
         const on = o.value === value;
         return (
           <PressableScale
@@ -27,12 +27,12 @@ export function Segmented<T extends string>({ options, value, onChange, accessib
             accessibilityState={{ selected: on, checked: on }}
             accessibilityLabel={o.hint ? `${o.label}, ${o.hint}` : o.label}
             onPress={() => onChange(o.value)}
-            className={cn('min-h-12 flex-1 items-center justify-center rounded-md px-2 py-1.5', on && 'bg-card')}>
-            <Text variant="label" className={on ? 'text-foreground' : 'text-muted-foreground'}>
+            className={cn('min-h-12 flex-1 items-center justify-center px-2 py-1.5', i > 0 && 'border-l-2 border-foreground', on && 'bg-foreground')}>
+            <Text variant="label" className={on ? 'text-background' : 'text-foreground'}>
               {o.label}
             </Text>
             {o.hint ? (
-              <Text variant="caption" className={on ? 'text-muted-foreground' : 'text-muted-foreground/80'}>
+              <Text variant="caption" className={on ? 'text-background/75' : 'text-muted-foreground'}>
                 {o.hint}
               </Text>
             ) : null}

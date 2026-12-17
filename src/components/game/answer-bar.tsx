@@ -50,11 +50,11 @@ export function AnswerBar({ locked, resetKey, onSubmit }: Props) {
           placeholderTextColor={THEME[scheme].mutedForeground}
           accessibilityLabel="İngilizce cevap"
           className={cn(
-            'h-14 min-w-0 flex-1 rounded-lg border border-input bg-card px-4 font-sans-semibold text-body text-foreground',
+            'h-14 min-w-0 flex-1 rounded-md border-2 border-input bg-card px-4 font-sans-semibold text-body text-foreground',
             locked && 'opacity-60'
           )}
         />
-        <Button label="Gönder" size="lg" onPress={send} disabled={!value.trim()} className={cn(locked && 'opacity-50')} />
+        <Button label="Gönder" variant="accent" size="lg" className="rounded-md" onPress={send} disabled={!value.trim()} />
       </View>
     </View>
   );

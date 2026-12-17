@@ -8,23 +8,24 @@ import { Volume2 } from 'lucide-react-native';
 import * as React from 'react';
 import { View } from 'react-native';
 
-const STATE: Record<LetterState, { bg: string; fg: string; label: string }> = {
-  correct: { bg: 'bg-success', fg: 'text-success-foreground', label: 'Doğru' },
-  wrong: { bg: 'bg-destructive', fg: 'text-destructive-foreground', label: 'Yanlış' },
-  passed: { bg: 'bg-warning', fg: 'text-warning-foreground', label: 'Boş' },
-  idle: { bg: 'bg-warning', fg: 'text-warning-foreground', label: 'Boş' },
+// Harf, kadrandaki gibi: durumuna göre renkli, çerçeveli küçük bir pul.
+const STATE: Record<LetterState, { ring: string; fg: string; label: string }> = {
+  correct: { ring: 'border-success', fg: 'text-success', label: 'Doğru' },
+  wrong: { ring: 'border-destructive', fg: 'text-destructive', label: 'Yanlış' },
+  passed: { ring: 'border-foreground/30', fg: 'text-muted-foreground', label: 'Boş' },
+  idle: { ring: 'border-foreground/30', fg: 'text-muted-foreground', label: 'Boş' },
 };
 
-export function WordReviewRow({ word, state }: { word: Word; state: LetterState }) {
+export function WordReviewRow({ word, state, first }: { word: Word; state: LetterState; first?: boolean }) {
   const s = STATE[state];
   const answer = word.answers[0];
   return (
-    <View className="min-h-[68px] flex-row items-center gap-3 rounded-lg border-hairline border-border bg-card py-2 pl-3 pr-2">
+    <View className={cn('min-h-[68px] flex-row items-center gap-3 py-2', !first && 'border-t border-border')}>
       <View
         accessible
         accessibilityLabel={`${word.letter}, ${s.label}`}
-        className={cn('h-9 w-9 items-center justify-center rounded-full', s.bg)}>
-        <Text variant="label" className={cn('font-display text-callout', s.fg)}>
+        className={cn('h-10 w-10 items-center justify-center rounded-full border-2', s.ring)}>
+        <Text variant="label" className={cn('font-display text-[22px] leading-[26px]', s.fg)}>
           {word.letter}
         </Text>
       </View>
