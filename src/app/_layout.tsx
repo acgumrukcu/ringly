@@ -80,7 +80,8 @@ export default function RootLayout() {
 
 function App({ scheme, entered, needTour }: { scheme: 'light' | 'dark'; entered: boolean; needTour: boolean }) {
   return (
-    <KeyboardProvider>
+    // Expo SDK 54+ Android'de edge-to-edge zorunlu: klavye yüksekliği gezinme çubuğu dahil ölçülsün.
+    <KeyboardProvider navigationBarTranslucent statusBarTranslucent>
       <ThemeProvider value={NAV_THEME[scheme]}>
         <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
         <Stack

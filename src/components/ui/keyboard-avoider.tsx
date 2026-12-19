@@ -1,30 +1,33 @@
 import { cn } from '@/lib/utils';
 import * as React from 'react';
 import { View } from 'react-native';
-import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
+import { useReanimatedKeyboardAnimation } from 'react-native-keyboard-controller';
+import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 /**
  * Klavye açıkken içeriği klavyenin üstünde tutar; iOS ve Android'de aynı davranır.
  *
- * Neden react-native'in KeyboardAvoidingView'i değil: Expo SDK 54+ Android'de edge-to-edge zorunlu,
- * sistem pencereyi küçültmez ve RN'in bileşeni Android'de klavyeyi hesaba katmaz (içerik altta kalır).
- * react-native-keyboard-controller klavyeyi kare kare izler ve iki platformda aynı sonucu verir.
- * (Reanimated'in useAnimatedKeyboard'u da Reanimated 4'te bu paket lehine kullanımdan kaldırıldı.)
+ * Alt boşluk = max(alt güvenli alan, klavye yüksekliği). İkisi de ekranın fiziksel alt kenarından ölçülür:
+ * - klavye kapalı: gezinme çubuğu / ana ekran çizgisi kadar boşluk,
+ * - klavye açık: klavyenin tamamı kadar (gezinme çubuğu klavyenin içinde kalır, iki kez sayılmaz).
+ * Klavye yüksekliği react-native-keyboard-controller'dan kare kare gelir → açılış animasyonuyla birlikte kayar.
  *
- * Klavye kapalıyken alt güvenli alan (Android gezinme çubuğu / iPhone ana ekran çizgisi) korunur;
- * açıkken `automaticOffset` sayesinde yalnızca klavyenin gerçekten örttüğü kadar boşluk eklenir.
- * Bu bileşeni kullanan ekranın Screen'i alt güvenli alanı EKLEMEMELİ (scroll={false}, footer yok).
- * Kök layout'ta <KeyboardProvider> olmalı.
+ * Neden KeyboardAvoidingView (RN ya da keyboard-controller) değil: Android edge-to-edge'de ikisi de
+ * pencere boyutu/gezinme çubuğu hesabında şaşıyor; 3 tuşlu gezinmeli telefonlarda cevap çubuğu
+ * gezinme çubuğu yüksekliği kadar klavyenin altında kalıyordu.
+ *
+ * Gereksinimler: bu bileşen ekranın alt kenarına kadar uzanmalı (Screen scroll={false}, footer yok,
+ * alt güvenli alan EKLENMEMİŞ) ve kök layout'ta <KeyboardProvider navigationBarTranslucent statusBarTranslucent> olmalı.
  */
 export function KeyboardAvoider({ children, className }: { children: React.ReactNode; className?: string }) {
   const { bottom } = useSafeAreaInsets();
+  const { height } = useReanimatedKeyboardAnimation(); // açıkken negatif
+  // Animated.View yalnızca style alır (SKILL.md §5); sınıflar içteki düz View'da.
+  const pad = useAnimatedStyle(() => ({ paddingBottom: Math.max(bottom, -height.value) }), [bottom]);
   return (
-    <View style={{ flex: 1, paddingBottom: bottom }}>
-      {/* KeyboardAvoidingView içte Reanimated kullanır → yalnızca style alır (SKILL.md §5). */}
-      <KeyboardAvoidingView behavior="padding" automaticOffset style={{ flex: 1 }}>
-        <View className={cn('flex-1', className)}>{children}</View>
-      </KeyboardAvoidingView>
-    </View>
+    <Animated.View style={[{ flex: 1 }, pad]}>
+      <View className={cn('flex-1', className)}>{children}</View>
+    </Animated.View>
   );
 }
