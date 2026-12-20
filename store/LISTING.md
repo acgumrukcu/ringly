@@ -8,7 +8,7 @@ Play Console'a girilen metinler. Değiştirirsen burayı da güncelle.
 - **İletişim:** parsdizayn@gmail.com
 - **Gizlilik politikası:** https://acgumrukcu.github.io/ringly/privacy.html
 - **Hesap silme:** https://acgumrukcu.github.io/ringly/delete-account.html
-- **Görseller:** `icon-512.png`, `feature-1024x500.png`, `shot-1..4.png` (1080×1920). Yeniden üretmek için: `python3 store/render.py` (Playwright gerekir). Play'de "yapay zekayla oluşturulmuş" olarak etiketlendi.
+- **Görseller (Kadran):** `icon-512.png`, `feature-1024x500.png`, `shot-1..5.png` (1080×1920). Kaynak ekranlar `store/src/`. Yeniden üretmek için: `python3 store/render.py` (Playwright gerekir).
 
 ## Uygulama adı
 Ringly
@@ -25,12 +25,13 @@ NASIL OYNANIR
 • Emin değilsen "Pas" de; harf tur sonunda tekrar sorulur.
 • Takıldığında ipucu al: kelimenin ilk harfleri açılır.
 
-KATEGORİLER
-• Günlük Kelimeler: her gün kullanılan temel kelimeler
-• Yiyecek & İçecek: mutfakta ve restoranda
-• Seyahat: havalimanı, otel ve yolculuk
-• İş İngilizcesi: ofis, toplantı ve kariyer
-• Gen Z Kelimeleri: rizz, delulu, no cap, brain rot ve sosyal medyanın diğer argo kelimeleri
+KATEGORİLER VE SEVİYELER
+26 kategori, seviyene göre ayrılmış:
+• A1–A2: günlük kelimeler, yiyecek, ev, aile, hayvanlar, seyahat ve daha fazlası
+• B1–B2: duygular, iş hayatı, doğa, teknoloji, medya, bilim
+• C1: akademik ve soyut dil, hukuk ve siyaset
+• Sınav setleri: YDS / YÖKDİL, IELTS ve TOEFL için sık çıkan kelimeler
+• Ekstra: Gen Z argosu gibi eğlenceli setler
 
 PUAN, SERİ VE SEVİYE
 • Art arda doğru cevaplar seri bonusu kazandırır; kalan süre de puana eklenir.
