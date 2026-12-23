@@ -1,4 +1,5 @@
-import { CATEGORIES, getCategory, getLevel } from '@/features/game/data';
+import { CATEGORIES, getLevel, LEVELS, type LevelId } from '@/features/game/data';
+import { dueCount, dueTomorrow, masteryOf, roundName } from '@/features/learning/srs';
 import { levelFromXp } from '@/features/game/engine';
 import { DAILY_GOAL, useHydrated, useProgress } from '@/features/progress/store';
 import * as React from 'react';
@@ -26,7 +27,10 @@ export function useDashboard(demo?: DemoState) {
     const today = localDate();
     const yesterday = localDate(new Date(Date.now() - 864e5));
     const streakAlive = p.streak.lastDate === today || p.streak.lastDate === yesterday;
-    const last = !empty && p.lastRound ? getCategory(p.lastRound.categoryId) : undefined;
+    const lastName = !empty && p.lastRound ? roundName(p.lastRound.categoryId) : undefined;
+    const memory = empty ? {} : p.words;
+    const levelMastery = {} as DashboardData['levelMastery'];
+    for (const l of LEVELS) levelMastery[l.id] = masteryOf(CATEGORIES.filter((c) => c.level === l.id).flatMap((c) => c.pool), memory);
     return {
       level: levelFromXp(empty ? 0 : p.xp),
       streakDays: empty || !streakAlive ? 0 : p.streak.days,
@@ -35,9 +39,15 @@ export function useDashboard(demo?: DemoState) {
         ? { games: 0, words: 0, accuracy: 0 }
         : { games: p.games, words: p.correctTotal, accuracy: p.answeredTotal ? p.correctTotal / p.answeredTotal : 0 },
       lastRound:
-        last && p.lastRound
-          ? { categoryId: last.id, categoryName: last.name, letters: p.lastRound.letters, score: p.lastRound.score }
+        lastName && p.lastRound
+          ? { categoryId: p.lastRound.categoryId, categoryName: lastName, letters: p.lastRound.letters, score: p.lastRound.score }
           : null,
+      review: {
+        due: dueCount(memory, today),
+        tomorrow: dueTomorrow(memory, today),
+        seen: Object.keys(memory).length,
+      },
+      levelMastery,
       categories: CATEGORIES.map((c) => ({
         id: c.id,
         name: c.name,
@@ -47,8 +57,7 @@ export function useDashboard(demo?: DemoState) {
         difficulty: getLevel(c.level).difficulty,
         level: c.level,
         levelLabel: getLevel(c.level).label,
-        total: c.words.length,
-        solved: empty ? 0 : (p.solved[c.id] ?? 0),
+        ...masteryOf(c.pool, memory),
         stars: empty ? 0 : (p.stars[c.id] ?? 0),
       })),
     };

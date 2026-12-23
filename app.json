@@ -2,7 +2,7 @@
   "expo": {
     "name": "Ringly",
     "slug": "ringly",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -51,6 +51,16 @@
           "recordAudioAndroid": false,
           "enableBackgroundPlayback": false,
           "enableBackgroundRecording": false
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "extraProguardRules": "# Tüketici kuralı getirmeyen yerel modüller: R8 küçültmede sınıfları korunsun\n-keep class com.reactnativekeyboardcontroller.** { *; }\n-keep class com.reactnativegooglesignin.** { *; }\n"
+          }
         }
       ]
     ],

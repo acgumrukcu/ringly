@@ -4,7 +4,7 @@ import { playSfx, prepareSfx } from '@/features/sound/sfx';
 import * as Haptics from 'expo-haptics';
 import * as React from 'react';
 import { AppState } from 'react-native';
-import type { CategoryDef } from './data';
+import type { RoundDef } from './data';
 import { isCorrect, maxHints, nextOpen, pointsFor, SCORE, timeBonus } from './engine';
 
 type Feedback = { kind: 'correct' | 'wrong'; text: string } | null;
@@ -19,9 +19,9 @@ type GameState = {
 };
 
 type Action =
-  | { type: 'submit'; input: string; category: CategoryDef }
+  | { type: 'submit'; input: string; category: RoundDef }
   | { type: 'pass' }
-  | { type: 'hint'; category: CategoryDef }
+  | { type: 'hint'; category: RoundDef }
   | { type: 'advance' };
 
 const init = (n: number): GameState => ({
@@ -80,7 +80,7 @@ const ADVANCE_MS = { correct: 650, wrong: 1500 } as const;
  * Bir turun tüm durumu: harfler, puan, süre. Ekran yalnızca bunu okur ve eylemleri çağırır.
  * Süre, uygulama arka plana gidince durur.
  */
-export function useGame(category: CategoryDef, totalSeconds: number, onFinish: (r: RoundResult) => void) {
+export function useGame(category: RoundDef, totalSeconds: number, onFinish: (r: RoundResult) => void) {
   const [s, dispatch] = React.useReducer(reducer, category.words.length, init);
   const [secondsLeft, setSecondsLeft] = React.useState(totalSeconds);
 
@@ -94,8 +94,8 @@ export function useGame(category: CategoryDef, totalSeconds: number, onFinish: (
     if (finished.current) return;
     finished.current = true;
     const { s: st, secondsLeft: left } = latest.current;
-    onFinish(finishRound(category.id, st.states, st.points, timeBonus(st.states, left)));
-  }, [category.id, onFinish]);
+    onFinish(finishRound(category, st.states, st.hints, st.points, timeBonus(st.states, left)));
+  }, [category, onFinish]);
 
   // Tur başlangıcı: sesleri hazırla ve kısa bir başlama sesi çal.
   React.useEffect(() => {

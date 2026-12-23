@@ -1,5 +1,6 @@
 import { starsFor, levelFromXp } from '@/features/game/engine';
-import type { Pace } from '@/features/game/data';
+import type { Pace, RoundDef } from '@/features/game/data';
+import { applyRound } from '@/features/learning/srs';
 import type { LetterState } from '@/features/dashboard/types';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as React from 'react';
@@ -109,7 +110,14 @@ export const setPace = (pace: Pace) => set({ ...state, pace });
 const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 
 /** Tur bitince bir kez çağrılır; sonucu kaydeder ve sonuç ekranı için saklar. */
-export function finishRound(categoryId: string, letters: LetterState[], points: number, bonus: number): RoundResult {
+export function finishRound(
+  round: RoundDef,
+  letters: LetterState[],
+  hints: number[],
+  points: number,
+  bonus: number
+): RoundResult {
+  const categoryId = round.id;
   const correct = letters.filter((l) => l === 'correct').length;
   const wrong = letters.filter((l) => l === 'wrong').length;
   const total = points + bonus;
@@ -117,6 +125,7 @@ export function finishRound(categoryId: string, letters: LetterState[], points: 
   const today = localDate();
   const yesterday = localDate(new Date(Date.now() - 864e5));
   const playedAt = Date.now();
+  const learned = applyRound(state.words, round.words, letters, hints, today, playedAt);
 
   const streakDays =
     state.streak.lastDate === today ? state.streak.days : state.streak.lastDate === yesterday ? state.streak.days + 1 : 1;
@@ -135,6 +144,8 @@ export function finishRound(categoryId: string, letters: LetterState[], points: 
     playedAt,
     levelBefore: levelFromXp(state.xp).number,
     newBest: total > (state.best[categoryId] ?? 0),
+    words: round.words,
+    learned: { mastered: learned.mastered, toReview: learned.toReview },
   };
 
   set({
@@ -147,6 +158,7 @@ export function finishRound(categoryId: string, letters: LetterState[], points: 
     stars: { ...state.stars, [categoryId]: Math.max(state.stars[categoryId] ?? 0, stars) as 0 | 1 | 2 | 3 },
     solved: { ...state.solved, [categoryId]: Math.max(state.solved[categoryId] ?? 0, correct) },
     lastRound: { categoryId, letters, score: total, playedAt },
+    words: learned.memory,
     streak: { days: streakDays, lastDate: today },
     today: { date: today, rounds: state.today.date === today ? state.today.rounds + 1 : 1 },
   });

@@ -3,6 +3,7 @@ import { Icon } from '@/components/ui/icon';
 import { Progress } from '@/components/ui/progress';
 import { Text } from '@/components/ui/text';
 import { levelFromXp } from '@/features/game/engine';
+import { REVIEW_ID } from '@/features/learning/srs';
 import type { RoundResult } from '@/features/progress/store';
 
 import * as React from 'react';
@@ -34,7 +35,7 @@ export function ResultSummary({ result, categoryName, totalXp }: Props) {
             <View key={i} className={i <= result.stars ? 'bg-accent' : 'bg-foreground/15'} style={{ width: 12, height: 16 + i * 8, borderRadius: 2 }} />
           ))}
         </View>
-        {result.newBest && result.correct > 0 ? (
+        {result.newBest && result.correct > 0 && result.categoryId !== REVIEW_ID ? (
           <Text variant="label" className="mt-2 text-primary">
             Bu kategoride yeni rekor
           </Text>
@@ -46,6 +47,8 @@ export function ResultSummary({ result, categoryName, totalXp }: Props) {
         <StatTile value={String(result.wrong)} label="Yanlış" />
         <StatTile value={String(result.empty)} label="Boş" />
       </StatRow>
+
+      <LearningNote mastered={result.learned.mastered} toReview={result.learned.toReview} />
 
       <View className="gap-3">
         {leveledUp ? (
@@ -68,6 +71,21 @@ export function ResultSummary({ result, categoryName, totalXp }: Props) {
           accessibilityLabel={`Seviye ilerlemesi, ${level.xp} / ${level.xpForNext} XP`}
         />
       </View>
+    </View>
+  );
+}
+
+/** Aralıklı tekrarın oyuncuya görünen yüzü: bu tur neyi kalıcılaştırdı, neyi yarın soracağız. */
+function LearningNote({ mastered, toReview }: { mastered: number; toReview: number }) {
+  const title = mastered > 0 ? `${mastered} kelime öğrenildi listene girdi` : 'Kelimeler hafızana yerleşiyor';
+  const body =
+    toReview > 0
+      ? `Bilemediğin ${toReview} kelime yarın Günlük tekrar turunda yeniden sorulacak.`
+      : 'Doğru bildiklerin birkaç gün sonra yeniden sorulacak; arayla hatırlanan kelime kalıcı olur.';
+  return (
+    <View accessible className="gap-1 border-y border-border py-3">
+      <Text variant="bodyStrong">{title}</Text>
+      <Text variant="subhead">{body}</Text>
     </View>
   );
 }

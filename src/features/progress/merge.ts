@@ -1,3 +1,4 @@
+import { mergeMemory } from '@/features/learning/srs';
 import type { Progress, Stars } from './types';
 
 /**
@@ -52,6 +53,7 @@ export function mergeSync(a: Progress, b: Progress): Progress {
         : a.today.date > b.today.date
           ? a.today
           : b.today,
+    words: mergeMemory(a.words, b.words),
     updatedAt: Math.max(a.updatedAt, b.updatedAt),
   };
 }

@@ -6,9 +6,11 @@ import { RoundCenter } from '@/components/game/round-center';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { KeyboardAvoider } from '@/components/ui/keyboard-avoider';
 import { Screen } from '@/components/ui/screen';
-import { getCategory, PACE_SECONDS, type CategoryDef } from '@/features/game/data';
+import { CATEGORIES, getCategory, PACE_SECONDS, type RoundDef } from '@/features/game/data';
+import { localDate } from '@/features/progress/types';
+import { buildReviewRound, buildRound, REVIEW_ID } from '@/features/learning/srs';
 import { useGame } from '@/features/game/use-game';
-import { useProgress } from '@/features/progress/store';
+import { getState, useProgress } from '@/features/progress/store';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import * as React from 'react';
 import { BackHandler, useWindowDimensions, View } from 'react-native';
@@ -16,13 +18,20 @@ import { useKeyboardState } from 'react-native-keyboard-controller';
 
 export default function PlayScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const category = getCategory(id);
   const { pace } = useProgress();
-  if (!category) return <Redirect href="/" />;
-  return <Round key={category.id} category={category} seconds={PACE_SECONDS[pace]} />;
+  // Tur bir kez, ekran açılırken kurulur: havuzdan harf başına bir kelime (önce tekrar zamanı gelenler).
+  const [round] = React.useState<RoundDef | null>(() => {
+    const p = getState();
+    const today = localDate();
+    if (id === REVIEW_ID) return buildReviewRound(CATEGORIES, p.words, today, Object.keys(p.solved));
+    const category = getCategory(id);
+    return category ? buildRound(category, p.words, today) : null;
+  });
+  if (!round) return <Redirect href="/" />;
+  return <Round category={round} seconds={PACE_SECONDS[pace]} />;
 }
 
-function Round({ category, seconds }: { category: CategoryDef; seconds: number }) {
+function Round({ category, seconds }: { category: RoundDef; seconds: number }) {
   const [confirmQuit, setConfirmQuit] = React.useState(false);
   const onFinish = React.useCallback(() => router.replace('/result'), []);
   const g = useGame(category, seconds, onFinish);

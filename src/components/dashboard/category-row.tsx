@@ -1,6 +1,5 @@
 import { Icon } from '@/components/ui/icon';
 import { PressableScale } from '@/components/ui/pressable-scale';
-import { Progress } from '@/components/ui/progress';
 import { Text } from '@/components/ui/text';
 import type { Category, CategoryIcon } from '@/features/dashboard/types';
 import { cn } from '@/lib/utils';
@@ -67,12 +66,14 @@ const ICONS: Record<CategoryIcon, LucideIcon> = {
  * Solda tek renkli ikon, ortada ad + alt satır (ilerleme ya da açıklama), sağda yıldız çentikleri.
  */
 export function CategoryRow({ category, onPress, first }: { category: Category; onPress: () => void; first?: boolean }) {
-  const started = category.solved > 0;
+  const started = category.mastered + category.learning > 0;
   return (
     <PressableScale
       onPress={onPress}
       accessibilityLabel={`${category.name}, ${category.levelLabel}, ${category.difficulty}. ${
-        started ? `${category.solved} / ${category.total} kelime, ${category.stars} yıldız` : 'Henüz oynanmadı'
+        started
+          ? `${category.total} kelimeden ${category.mastered} öğrenildi, ${category.learning} çalışılıyor, ${category.stars} yıldız`
+          : `${category.total} kelime, henüz oynanmadı`
       }`}
       accessibilityHint="Turu başlatır"
       className={cn('min-h-[72px] flex-row items-center gap-4 py-3 active:bg-foreground/5', !first && 'border-t border-border')}>
@@ -84,14 +85,9 @@ export function CategoryRow({ category, onPress, first }: { category: Category; 
         </Text>
         {started ? (
           <View className="flex-row items-center gap-3">
-            <Progress
-              value={category.solved / category.total}
-              className="h-1 flex-1 rounded-none bg-foreground/15"
-              indicatorClassName="bg-primary"
-              accessibilityLabel={`${category.name} ilerlemesi`}
-            />
+            <MasteryBar mastered={category.mastered} learning={category.learning} total={category.total} />
             <Text variant="caption" style={{ fontVariant: ['tabular-nums'] }}>
-              {category.solved}/{category.total}
+              {category.mastered}/{category.total}
             </Text>
           </View>
         ) : (
@@ -104,6 +100,19 @@ export function CategoryRow({ category, onPress, first }: { category: Category; 
       <Stars count={category.stars} />
       <Icon as={ChevronRight} tokenSize="md" className="text-muted-foreground" />
     </PressableScale>
+  );
+}
+
+/**
+ * Öğrenme çubuğu: koyu kısım öğrenilen, açık kısım çalışılan kelimeler. Tek çizgi, köşesiz (kadran skalası gibi).
+ */
+export function MasteryBar({ mastered, learning, total, className }: { mastered: number; learning: number; total: number; className?: string }) {
+  const pct = (n: number) => `${total ? Math.min(100, (n / total) * 100) : 0}%` as const;
+  return (
+    <View className={cn('h-1 flex-1 flex-row bg-foreground/15', className)} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <View className="bg-primary" style={{ width: pct(mastered) }} />
+      <View className="bg-primary/35" style={{ width: pct(learning) }} />
+    </View>
   );
 }
 

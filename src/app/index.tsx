@@ -1,4 +1,7 @@
-import { CategoryList, CategoryRow } from '@/components/dashboard/category-row';
+import { CategoryList, CategoryRow, MasteryBar } from '@/components/dashboard/category-row';
+import { ReviewCard } from '@/components/dashboard/review-card';
+import { Text } from '@/components/ui/text';
+import { REVIEW_ID } from '@/features/learning/srs';
 import { ContinueCard, FirstRoundCard } from '@/components/dashboard/continue-card';
 import { DashboardHeader } from '@/components/dashboard/dashboard-header';
 import { DashboardSkeleton } from '@/components/dashboard/dashboard-skeleton';
@@ -71,6 +74,8 @@ export default function DashboardScreen() {
 
       <LevelCard level={data.level} streakDays={data.streakDays} dailyGoal={data.dailyGoal} />
 
+      <ReviewCard review={data.review} onStart={() => play(REVIEW_ID)} />
+
       {data.lastRound ? (
         <ContinueCard round={data.lastRound} onContinue={() => play(data.lastRound!.categoryId)} />
       ) : (
@@ -97,6 +102,7 @@ export default function DashboardScreen() {
       <Section title="Kategoriler">
         <View className="gap-3">
           <LevelPicker value={level} onChange={setLevel} counts={counts} />
+          <LevelMastery {...data.levelMastery[level]} />
           <CategoryList>
             {data.categories
               .filter((c) => c.level === level)
@@ -107,5 +113,20 @@ export default function DashboardScreen() {
         </View>
       </Section>
     </Screen>
+  );
+}
+
+/** Seçili seviyede öğrenilen kelime oranı: tek çizgi + sayı. */
+function LevelMastery({ mastered, learning, total }: { mastered: number; learning: number; total: number }) {
+  return (
+    <View accessible accessibilityLabel={`Bu seviyede ${total} kelimeden ${mastered} öğrenildi, ${learning} çalışılıyor`} className="gap-1.5">
+      <View className="flex-row items-baseline justify-between">
+        <Text variant="label">Öğrenilen kelime</Text>
+        <Text variant="label" style={{ fontVariant: ['tabular-nums'] }}>
+          {mastered} / {total}
+        </Text>
+      </View>
+      <MasteryBar mastered={mastered} learning={learning} total={total} className="flex-none" />
+    </View>
   );
 }

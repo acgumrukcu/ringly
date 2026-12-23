@@ -1,5 +1,6 @@
 import type { LetterState } from '@/features/dashboard/types';
-import type { Pace } from '@/features/game/data';
+import type { Pace, Word } from '@/features/game/data';
+import type { Memory } from '@/features/learning/srs';
 
 export type Stars = 0 | 1 | 2 | 3;
 
@@ -15,6 +16,8 @@ export type Progress = {
   lastRound: { categoryId: string; letters: LetterState[]; score: number; playedAt: number } | null;
   streak: { days: number; lastDate: string | null };
   today: { date: string; rounds: number };
+  /** Kelime hafızası (aralıklı tekrar): kelime anahtarı → kutu ve tekrar günü. */
+  words: Memory;
   /** Son yerel değişiklik (ms). Ayarlar gibi "son yazan kazanır" alanları için. */
   updatedAt: number;
 };
@@ -34,6 +37,10 @@ export type RoundResult = {
   playedAt: number;
   levelBefore: number;
   newBest: boolean;
+  /** Bu turda oynanan 26 kelime (sonuç ekranı için; buluta gönderilmez). */
+  words: Word[];
+  /** Bu turda "öğrenildi" düzeyine çıkan ve tekrar kutusuna düşen kelime sayısı. */
+  learned: { mastered: number; toReview: number };
 };
 
 export const localDate = (d = new Date()) =>
@@ -51,6 +58,7 @@ export const emptyProgress = (): Progress => ({
   lastRound: null,
   streak: { days: 0, lastDate: null },
   today: { date: localDate(), rounds: 0 },
+  words: {},
   updatedAt: 0,
 });
 
@@ -64,6 +72,7 @@ export const normalize = (p: Partial<Progress> | null | undefined): Progress => 
     lastRound: p.lastRound ? { ...p.lastRound, playedAt: p.lastRound.playedAt ?? 0 } : null,
     streak: { ...base.streak, ...p.streak },
     today: { ...base.today, ...p.today },
+    words: p.words ?? {},
     updatedAt: p.updatedAt ?? 0,
   };
 };

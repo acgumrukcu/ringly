@@ -31,12 +31,17 @@ jest.mock('@/lib/supabase', () => ({
   },
 }));
 
+import { getCategory } from '../src/features/game/data';
+import { buildRound } from '../src/features/learning/srs';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { finishRound, getState, readStored, switchOwner } from '@/features/progress/store';
 import { startSync, stopSync, syncNow } from '@/features/progress/sync';
 
 const L = (n: number) => Array.from({ length: 26 }, (_, i) => (i < n ? 'correct' : 'wrong')) as any;
 const flush = () => new Promise((r) => setTimeout(r, 20));
+
+const H = Array<number>(26).fill(0);
+const R = (id: string) => buildRound(getCategory(id)!, {}, '2026-12-10', () => 0);
 
 beforeEach(async () => {
   await AsyncStorage.clear();
@@ -52,7 +57,7 @@ test('misafir ilerlemesi girişte hesaba BİR KEZ eklenir, misafir kaydı silini
     streak: { days: 1, lastDate: '2026-12-10' }, today: { date: '2026-12-10', rounds: 1 }, pace: 'normal', lastRound: null, updatedAt: 5 });
 
   await switchOwner('guest');
-  finishRound('everyday', L(20), 200, 0); // misafir 1 tur
+  finishRound(R('everyday'), L(20), H, 200, 0); // misafir 1 tur
   const guestXp = getState().xp;
 
   await switchOwner({ userId: 'u1' });
@@ -72,7 +77,7 @@ test('çevrimdışıyken misafir aktarılmaz (toplam yanlış olmasın); bağlan
   mockDb.progress.set('u2', { xp: 1000, games: 5, correctTotal: 0, answeredTotal: 0, best: {}, stars: {}, solved: {},
     streak: { days: 0, lastDate: null }, today: { date: '2026-12-10', rounds: 0 }, pace: 'normal', lastRound: null, updatedAt: 5 });
   await switchOwner('guest');
-  finishRound('food', L(10), 100, 0);
+  finishRound(R('food'), L(10), H, 100, 0);
   const g = getState().xp;
 
   await switchOwner({ userId: 'u2' });
@@ -91,7 +96,7 @@ test('girişliyken oynanan tur rounds tablosuna bir kez yazılır (çevrimdış�
   startSync();
   await flush();
   mockDb.offline = true;
-  finishRound('travel', L(26), 300, 40);
+  finishRound(R('travel'), L(26), H, 300, 40);
   await flush();
   await syncNow();
   expect(mockDb.rounds).toHaveLength(0);

@@ -40,9 +40,9 @@ def feature():
 <ellipse cx="770" cy="452" rx="230" ry="26" fill="rgba(20,35,79,.16)"/>
 {dial(770,262,212)}
 <text x="64" y="218" font-family="BS" font-size="150" fill="{INK}" letter-spacing="-1">Ringly</text>
-<text x="68" y="282" font-family="IS6" font-size="28" fill="{INK}">A’dan Z’ye İngilizce kelime oyunu</text>
-<text x="68" y="326" font-family="IS" font-size="24" fill="{MUTED}">Türkçesini gör, İngilizcesini yaz.</text>
-<text x="68" y="404" font-family="BS8" font-size="34" fill="{INK}">A1’den C1’e, YDS, IELTS ve TOEFL</text>
+<text x="68" y="282" font-family="IS6" font-size="28" fill="{INK}">İngilizce kelime oyunu</text>
+<text x="68" y="326" font-family="IS" font-size="24" fill="{MUTED}">Aralıklı tekrarla kalıcı öğrenme.</text>
+<text x="68" y="404" font-family="BS8" font-size="34" fill="{INK}">YDT, YDS, IELTS, TOEFL ve A1–C1</text>
 <rect x="68" y="418" width="96" height="6" fill="{BRASS}"/>
 </svg>'''
 
@@ -58,10 +58,10 @@ def shot(img,title,sub,dark=False):
 def page(body,w,h):
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{FONTS}html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden}}svg{{display:block}}</style></head><body>{body}</body></html>'
 
-SHOTS=[('shot-1.png','light-play.png','Türkçesini gör,<br>İngilizcesini yaz','Kadran harf harf döner. Süre bitmeden 26 kelimeyi tamamla.',False),
-       ('shot-2.png','light-home2.png','A1’den IELTS’e<br>26 kategori','Seviyene göre başla: A1–C1, YDS, IELTS ve TOEFL setleri.',False),
-       ('shot-3.png','light-result.png','Bilemediklerini<br>tekrar et','Tur sonunda yanlışların en üstte. Anlamına bak, telaffuzunu dinle.',False),
-       ('shot-4.png','light-home.png','Seri yap,<br>seviye atla','Her doğru cevap XP. Günlük hedefini tamamla, rekorunu kır.',False),
+SHOTS=[('shot-1.png','light-play.png','Türkçesini gör,<br>İngilizcesini yaz','A’dan Z’ye kadranda 2.700’den fazla kelime. Her tur farklı.',False),
+       ('shot-2.png','light-review.png','Unutmadan<br>tekrar et','Aralıklı tekrar, bilemediğin kelimeyi tam unutacakken yeniden sorar.',False),
+       ('shot-3.png','light-result.png','Kelimeler<br>kalıcı olsun','Her turdan sonra neyi öğrendiğini, yarın neyi tekrar edeceğini gör.',False),
+       ('shot-4.png','light-levels.png','A1’den C1’e,<br>YDT’den IELTS’e','29 kategori: YDT, YDS ve YÖKDİL, IELTS, TOEFL, phrasal verbs.',False),
        ('shot-5.png','dark-play.png','Gece de<br>göz yormaz','Açık ve karanlık tema. Reklam yok, satın alma yok.',True)]
 
 async def main():
